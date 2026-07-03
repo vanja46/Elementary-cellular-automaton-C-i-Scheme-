@@ -1,0 +1,44 @@
+#include <iostream>
+#include <vector>
+
+using namespace std;
+
+int getNextState(int left, int center, int right, int rule) {
+    int index = left * 4 + center * 2 + right;
+    return (rule >> index) & 1;
+}
+
+void evolve(vector<int>& cells, int rule) {
+    int n = cells.size();
+    vector<int> next(n);
+    for (int i = 0; i < n; i++) {
+        int left = i == 0 ? cells[n - 1] : cells[i - 1];
+        int center = cells[i];
+        int right = i == n - 1 ? cells[0] : cells[i + 1];
+        next[i] = getNextState(left, center, right, rule);
+    }
+    cells = next;
+}
+
+void print(vector<int>& cells) {
+    for (int cell : cells) {
+        cout << (cell == 0 ? "." : "#");
+    }
+    cout << endl;
+}
+
+
+int main() {
+    int n = 20, rule = 30;
+    vector<int> cells(n);
+    for (int i = 0; i < n; i++) {
+        cells[i] = rand() % 2;
+    }
+    cout<<"Rule "<<rule<<endl;
+    print(cells);
+    for (int i = 0; i < 20; i++) {
+        evolve(cells, rule);
+        print(cells);
+    }
+    return 0;
+}
